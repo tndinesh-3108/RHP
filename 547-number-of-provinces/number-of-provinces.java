@@ -1,24 +1,27 @@
 class Solution {
     public int findCircleNum(int[][] isConnected) {
         int n = isConnected.length;
-        boolean[] visited = new boolean[n];
+        boolean[] vis = new boolean[n];
         int provinces = 0;
-        
-        for (int i = 0; i < n; i++) {
-            if (!visited[i]) {
+        for(int i=0;i<n;i++){
+            if(!vis[i]){
+                bfs(isConnected, vis, i);
                 provinces++;
-                dfs(isConnected, visited, i);
             }
         }
-        
         return provinces;
     }
-    
-    private void dfs(int[][] isConnected, boolean[] visited, int city) {
-        visited[city] = true;
-        for (int neighbor = 0; neighbor < isConnected.length; neighbor++) {
-            if (isConnected[city][neighbor] == 1 && !visited[neighbor]) {
-                dfs(isConnected, visited, neighbor);
+    private void bfs(int[][] grid, boolean[] vis, int start){
+        Queue<Integer> q = new LinkedList<>();
+        q.offer(start);
+        vis[start] = true;
+        while(!q.isEmpty()){
+            int city = q.poll();
+            for(int i=0;i<grid.length;i++){
+                if(grid[city][i]==1 && !vis[i]){
+                    vis[i] = true;
+                    q.offer(i);
+                }
             }
         }
     }
